@@ -48,6 +48,7 @@ function updateMeter(id, value) {
 
 function updateStats() {
   $("population-stat").textContent = formatPopulation(state.population);
+
   $("population-note").textContent =
     state.population < 100
       ? "A small community"
@@ -144,18 +145,30 @@ function renderHistory() {
 function renderDecision() {
   if (!state.alive) {
     currentDecision = null;
+
     $("decision-status").textContent = "Civilization collapsed";
     $("event-category").textContent = "END OF CIVILIZATION";
     $("event-title").textContent = "The future is uncertain";
     $("event-description").textContent =
       "Your civilization can no longer sustain itself. Its history remains recorded.";
+
     $("choices").replaceChildren();
     return;
   }
 
   currentDecision = getNextDecision(state);
 
-  if (!currentDecision) return;
+  // Display a message when there are no available decisions.
+  if (!currentDecision) {
+    $("decision-status").textContent = "No decisions available";
+    $("event-category").textContent = "CIVILIZATION";
+    $("event-title").textContent = "A period of stability";
+    $("event-description").textContent =
+      "Your civilization continues to develop. Advance time to encounter new events.";
+
+    $("choices").replaceChildren();
+    return;
+  }
 
   $("decision-status").textContent = "Awaiting your decision";
   $("event-category").textContent = currentDecision.category;
@@ -204,13 +217,17 @@ function updateControls() {
 
 function saveGame() {
   const saved = saveState(state);
-  $("save-status").textContent = saved ? "Progress saved" : "Save unavailable";
+
+  $("save-status").textContent = saved
+    ? "Progress saved"
+    : "Save unavailable";
 }
 
 function chooseOption(index) {
   if (!state.alive || !currentDecision) return;
 
   const choice = currentDecision.choices[index];
+
   if (!choice) return;
 
   const eventTitle = currentDecision.title;
@@ -225,35 +242,16 @@ function chooseOption(index) {
   addHistory(`${eventTitle}: ${choiceTitle}.`);
 
   // Check whether the decision has unlocked any new technology.
+  // AI unlocking is also handled inside simulation.js.
   unlockAvailableTechnologies(state);
 
+  // Record the player's decision to invest in AI.
   if (
     choice.effects &&
     choice.effects.aiStatus === "developing"
   ) {
     addHistory(
       "Your civilization has committed to developing artificial intelligence."
-    );
-  }
-
-  if (
-    state.aiStatus === "developing" &&
-    state.year >= 2025 &&
-    state.knowledge >= 80 &&
-    state.research >= 70 &&
-    !state.technologies.some(
-      tech => tech.id === "artificial-intelligence"
-    )
-  ) {
-    state.technologies.push({
-      id: "artificial-intelligence",
-      name: "Artificial Intelligence",
-      icon: "🤖",
-      year: state.year
-    });
-
-    addHistory(
-      "A major milestone: artificial intelligence is developed by your civilization."
     );
   }
 
@@ -274,7 +272,9 @@ function advanceTime(years) {
 
   if (result.milestones.length > 0) {
     for (const tech of result.milestones) {
-      addHistory(`${tech.name} changes the course of civilization.`);
+      addHistory(
+        `${tech.name} changes the course of civilization.`
+      );
     }
   }
 
@@ -282,6 +282,7 @@ function advanceTime(years) {
     addHistory(
       "The civilization collapses after years of severe environmental, social, or resource crises."
     );
+
     showCollapse();
   }
 
@@ -314,6 +315,7 @@ function restartGame() {
   saveGame();
 }
 
+// Time advancement buttons.
 document.querySelectorAll(".time-button").forEach(button => {
   button.addEventListener("click", () => {
     const years = Number(button.dataset.years);
@@ -324,11 +326,14 @@ document.querySelectorAll(".time-button").forEach(button => {
   });
 });
 
+// Restart buttons.
 $("restart-button").addEventListener("click", restartGame);
 $("restart-overlay").addEventListener("click", restartGame);
 
+// Clear civilization history.
 $("clear-history").addEventListener("click", () => {
   state.history = [];
+
   renderHistory();
   saveGame();
 });
@@ -337,6 +342,7 @@ $("clear-history").addEventListener("click", () => {
 renderAll();
 saveGame();
 
+// Show the collapse screen if the saved civilization has collapsed.
 if (!state.alive) {
   showCollapse();
 }
