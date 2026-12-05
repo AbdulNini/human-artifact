@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human Civilization Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Human Civilization Simulator</h1>
+        <p>Shape humanity's future through your decisions.</p>
+    </header>
+
+    <main>
+        <section class="overview">
+            <div class="stat">
+                <span>Year</span>
+                <h2 id="year">-10000</h2>
+            </div>
+            <div class="stat">
+                <span>Population</span>
+                <h2 id="population">100</h2>
+            </div>
+            <div class="stat">
+                <span>Technology</span>
+                <h2 id="technology">Stone Age</h2>
+            </div>
+            <div class="stat">
+                <span>Environment</span>
+                <h2 id="environment">Healthy</h2>
+            </div>
+        </section>
+
+        <section class="civilization">
+            <h2>Your Civilization</h2>
+            <p id="description">
+                A small community of humans is beginning its journey.
+                Your decisions will shape its future.
+            </p>
+
+            <div class="progress-container">
+                <label>Scientific Development</label>
+                <div class="progress">
+                    <div id="scienceProgress"></div>
+                </div>
+                <label>Social Development</label>
+                <div class="progress">
+                    <div id="socialProgress"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="decisions">
+            <h2>Make a Decision</h2>
+            <p id="event">How should your community develop?</p>
+
+            <div id="choices" class="choices"></div>
+        </section>
+
+        <section class="actions">
+            <button id="advanceButton">Advance 100 Years</button>
+            <button id="restartButton">Restart Civilization</button>
+        </section>
+
+        <section class="history">
+            <h2>Civilization History</h2>
+            <div id="historyLog">
+                <p>Human civilization begins...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Human Civilization Simulator | Every decision shapes the future.</p>
+    </footer>
+</body>
+</html>
