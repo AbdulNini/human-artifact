@@ -2,79 +2,226 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Human Civilization Simulator</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Humanity | Civilization Simulator</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/main.js"></script>
 </head>
+
 <body>
-    <header>
-        <h1>Human Civilization Simulator</h1>
-        <p>Shape humanity's future through your decisions.</p>
+  <div class="game-shell">
+
+    <header class="topbar">
+      <a class="back-link" href="../index.html">← Human Artifact</a>
+
+      <div class="brand">
+        <span class="brand-icon">✦</span>
+        <span>HUMANITY</span>
+      </div>
+
+      <div class="save-status">
+        <span class="save-dot"></span>
+        <span id="save-status">Progress saved</span>
+      </div>
     </header>
 
     <main>
-        <section class="overview">
-            <div class="stat">
-                <span>Year</span>
-                <h2 id="year">-10000</h2>
-            </div>
-            <div class="stat">
-                <span>Population</span>
-                <h2 id="population">100</h2>
-            </div>
-            <div class="stat">
-                <span>Technology</span>
-                <h2 id="technology">Stone Age</h2>
-            </div>
-            <div class="stat">
-                <span>Environment</span>
-                <h2 id="environment">Healthy</h2>
-            </div>
-        </section>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">A CIVILIZATION SIMULATION</p>
+          <h1>Shape the course of humanity.</h1>
+          <p class="intro-text">
+            Begin with a small community and guide civilization through
+            thousands of years. Every decision leaves a mark on the future.
+          </p>
+        </div>
 
-        <section class="civilization">
-            <h2>Your Civilization</h2>
-            <p id="description">
-                A small community of humans is beginning its journey.
-                Your decisions will shape its future.
-            </p>
+        <div class="era-card">
+          <span class="era-label">CURRENT ERA</span>
+          <strong id="era-name">Stone Age</strong>
+          <span id="year-display">10,000 BCE</span>
+        </div>
+      </section>
 
-            <div class="progress-container">
-                <label>Scientific Development</label>
-                <div class="progress">
-                    <div id="scienceProgress"></div>
-                </div>
-                <label>Social Development</label>
-                <div class="progress">
-                    <div id="socialProgress"></div>
-                </div>
+      <section class="dashboard">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-heading">
+              <span>Population</span>
+              <span>♟</span>
             </div>
-        </section>
+            <strong id="population-stat">30</strong>
+            <small id="population-note">A small community</small>
+          </div>
 
-        <section class="decisions">
-            <h2>Make a Decision</h2>
-            <p id="event">How should your community develop?</p>
-
-            <div id="choices" class="choices"></div>
-        </section>
-
-        <section class="actions">
-            <button id="advanceButton">Advance 100 Years</button>
-            <button id="restartButton">Restart Civilization</button>
-        </section>
-
-        <section class="history">
-            <h2>Civilization History</h2>
-            <div id="historyLog">
-                <p>Human civilization begins...</p>
+          <div class="stat-card">
+            <div class="stat-heading">
+              <span>Knowledge</span>
+              <span>✧</span>
             </div>
-        </section>
+            <strong id="knowledge-stat">5%</strong>
+            <small>Scientific understanding</small>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-heading">
+              <span>Food</span>
+              <span>◈</span>
+            </div>
+            <strong id="food-stat">55%</strong>
+            <div class="meter"><span id="food-meter"></span></div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-heading">
+              <span>Environment</span>
+              <span>♧</span>
+            </div>
+            <strong id="environment-stat">85%</strong>
+            <div class="meter"><span id="environment-meter"></span></div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-heading">
+              <span>Stability</span>
+              <span>⌂</span>
+            </div>
+            <strong id="stability-stat">65%</strong>
+            <div class="meter"><span id="stability-meter"></span></div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-heading">
+              <span>Economy</span>
+              <span>◇</span>
+            </div>
+            <strong id="wealth-stat">15%</strong>
+            <div class="meter"><span id="wealth-meter"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="world-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR WORLD</p>
+            <h2 id="world-title">A new beginning</h2>
+          </div>
+          <span class="world-caption" id="world-caption">
+            A small settlement beside the wilderness
+          </span>
+        </div>
+
+        <div class="world-frame">
+          <div class="world-sky">
+            <div class="sun"></div>
+            <div class="cloud cloud-one"></div>
+            <div class="cloud cloud-two"></div>
+          </div>
+          <div id="world" class="world" aria-label="Your civilization">
+          </div>
+          <div class="world-footer">
+            <span id="world-population">30 inhabitants</span>
+            <span id="world-buildings">A few shelters</span>
+          </div>
+        </div>
+
+        <div class="world-legend">
+          <span><i class="legend-dot settlement-dot"></i> Settlement</span>
+          <span><i class="legend-dot nature-dot"></i> Nature</span>
+          <span><i class="legend-dot industry-dot"></i> Industry</span>
+        </div>
+      </section>
+
+      <section class="control-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE PASSAGE OF TIME</p>
+            <h2>Advance civilization</h2>
+          </div>
+          <span class="control-hint">Time passes. Your world changes.</span>
+        </div>
+
+        <div class="time-controls">
+          <button class="time-button" data-years="1">+1 year</button>
+          <button class="time-button" data-years="10">+10 years</button>
+          <button class="time-button primary-time" data-years="100">+100 years</button>
+          <button class="time-button" data-years="1000">+1,000 years</button>
+        </div>
+
+        <p class="time-note">
+          Advancing time affects population, resources, research, and the environment.
+          Major events may appear as your civilization develops.
+        </p>
+      </section>
+
+      <section class="decision-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE NEXT CHAPTER</p>
+            <h2>Decisions shape history</h2>
+          </div>
+          <span class="decision-status" id="decision-status">Awaiting your decision</span>
+        </div>
+
+        <article class="event-card">
+          <div class="event-topline">
+            <span class="event-category" id="event-category">COMMUNITY</span>
+            <span class="event-date" id="event-date">10,000 BCE</span>
+          </div>
+
+          <h3 id="event-title">A new beginning</h3>
+          <p id="event-description">
+            Your people are beginning to build a community.
+            How will you guide them?
+          </p>
+
+          <div id="choices" class="choices"></div>
+        </article>
+      </section>
+
+      <section class="technology-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">HUMAN PROGRESS</p>
+            <h2>Technological milestones</h2>
+          </div>
+          <span id="technology-count" class="technology-count">0 discovered</span>
+        </div>
+
+        <div id="technology-list" class="technology-list"></div>
+      </section>
+
+      <section class="history-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE STORY SO FAR</p>
+            <h2>History of your civilization</h2>
+          </div>
+          <button id="clear-history" class="subtle-button">Clear history</button>
+        </div>
+
+        <div id="history-list" class="history-list"></div>
+      </section>
+
+      <footer class="game-footer">
+        <span>HUMANITY — A HUMAN ARTIFACT EXPERIMENT</span>
+        <button id="restart-button" class="restart-button">Start a new civilization</button>
+      </footer>
     </main>
+  </div>
 
-    <footer>
-        <p>Human Civilization Simulator | Every decision shapes the future.</p>
-    </footer>
+  <div id="collapse-overlay" class="overlay hidden">
+    <div class="overlay-card">
+      <p class="eyebrow">THE END OF AN ERA</p>
+      <h2>Your civilization has collapsed.</h2>
+      <p id="collapse-message">
+        The conditions needed to sustain your civilization have disappeared.
+      </p>
+      <button id="restart-overlay" class="choice-button">Begin again</button>
+    </div>
+  </div>
 </body>
 </html>
