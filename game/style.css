@@ -1,0 +1,160 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111827;
+    color: #f9fafb;
+}
+
+header {
+    text-align: center;
+    padding: 35px 20px;
+    background: linear-gradient(120deg, #1e3a8a, #6d28d9);
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+section {
+    background: #1f2937;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+}
+
+.overview {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.stat {
+    background: #374151;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.stat span {
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+.stat h2 {
+    font-size: 20px;
+    color: #93c5fd;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+.progress-container {
+    margin-top: 25px;
+}
+
+.progress-container label {
+    display: block;
+    margin: 15px 0 8px;
+}
+
+.progress {
+    background: #374151;
+    height: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress div {
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    width: 0%;
+    height: 100%;
+    transition: width 0.3s;
+}
+
+.choices {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+button {
+    border: none;
+    padding: 14px 18px;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.choices button {
+    text-align: left;
+    min-height: 65px;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    background: transparent;
+    padding: 0;
+}
+
+#restartButton {
+    background: #4b5563;
+}
+
+#restartButton:hover {
+    background: #374151;
+}
+
+.history {
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.history p {
+    padding: 10px;
+    border-left: 3px solid #3b82f6;
+    background: #374151;
+    border-radius: 4px;
+    margin: 10px 0;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #9ca3af;
+}
+
+@media (max-width: 650px) {
+    .overview {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .choices {
+        grid-template-columns: 1fr;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+}
