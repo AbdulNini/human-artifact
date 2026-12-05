@@ -137,6 +137,7 @@ function hasTechnology(state, id) {
 export function unlockAvailableTechnologies(state) {
   const unlocked = [];
 
+  // Unlock historical technologies when their requirements are met.
   for (const tech of TECHNOLOGIES) {
     if (tech.id === "artificial-intelligence") continue;
     if (hasTechnology(state, tech.id)) continue;
@@ -153,11 +154,45 @@ export function unlockAvailableTechnologies(state) {
       });
 
       unlocked.push(tech);
+
       state.history.unshift({
         year: state.year,
         text: `A major breakthrough: ${tech.name} becomes part of human civilization.`
       });
     }
+  }
+
+  // AI requires the right technological foundations and player investment.
+  const hasComputers = hasTechnology(state, "computers");
+  const hasAdvancedComputing = hasTechnology(state, "advanced-computing");
+  const hasAI = hasTechnology(state, "artificial-intelligence");
+
+  if (
+    state.aiStatus === "developing" &&
+    state.year >= 2025 &&
+    hasComputers &&
+    hasAdvancedComputing &&
+    state.knowledge >= 80 &&
+    state.research >= 70 &&
+    !hasAI
+  ) {
+    const aiTech = TECHNOLOGIES.find(
+      tech => tech.id === "artificial-intelligence"
+    );
+
+    state.technologies.push({
+      id: aiTech.id,
+      name: aiTech.name,
+      icon: aiTech.icon,
+      year: state.year
+    });
+
+    state.history.unshift({
+      year: state.year,
+      text: "A major milestone: your civilization develops artificial intelligence."
+    });
+
+    unlocked.push(aiTech);
   }
 
   return unlocked;
@@ -179,7 +214,9 @@ function simulateOneYear(state) {
   if (agriculture) foodChange += 0.012;
   if (irrigation) foodChange += 0.008;
 
-  const populationPressure = Math.log10(state.population + 1) * 0.0015;
+  const populationPressure =
+    Math.log10(state.population + 1) * 0.0015;
+
   foodChange -= populationPressure;
 
   if (state.food < 25) foodChange -= 0.012;
@@ -234,7 +271,9 @@ function simulateOneYear(state) {
     environmentalChange -= 0.001;
   }
 
-  state.environment = clamp(state.environment + environmentalChange);
+  state.environment = clamp(
+    state.environment + environmentalChange
+  );
 
   // Social stability changes slowly over time.
   let stabilityChange = 0.0005;
@@ -243,11 +282,13 @@ function simulateOneYear(state) {
   if (state.wealth > 60) stabilityChange += 0.0005;
   if (state.environment < 15) stabilityChange -= 0.001;
 
-  state.stability = clamp(state.stability + stabilityChange);
+  state.stability = clamp(
+    state.stability + stabilityChange
+  );
 
   // Scientific research slowly improves with accumulated knowledge.
   state.research = clamp(
-    state.research + 0.0005 + state.knowledge * 0.000015
+    state.research + 0.003 + state.knowledge * 0.00006
   );
 
   // A civilization in severe crisis may eventually collapse.
@@ -260,7 +301,10 @@ function simulateOneYear(state) {
   if (inCrisis) {
     state.collapseYears += 1;
   } else {
-    state.collapseYears = Math.max(0, state.collapseYears - 2);
+    state.collapseYears = Math.max(
+      0,
+      state.collapseYears - 2
+    );
   }
 
   if (state.collapseYears >= 25) {
@@ -273,6 +317,9 @@ function simulateOneYear(state) {
 
 export function advanceYears(state, amount) {
   const milestones = [];
+
+  // Remember the starting year to calculate actual years passed.
+  const startYear = state.year;
 
   for (let i = 0; i < amount; i++) {
     if (!state.alive) break;
@@ -294,7 +341,7 @@ export function advanceYears(state, amount) {
   state.history = state.history.slice(0, 60);
 
   return {
-    yearsPassed: amount,
+    yearsPassed: state.year - startYear,
     milestones,
     era: getEra(state.year),
     alive: state.alive
@@ -315,13 +362,19 @@ export function applyEffects(state, effects = {}) {
   for (const stat of numericStats) {
     if (typeof effects[stat] === "number") {
       if (stat === "population") {
-        state.population = Math.max(1, state.population + effects[stat]);
+        state.population = Math.max(
+          1,
+          state.population + effects[stat]
+        );
       } else {
-        state[stat] = clamp(state[stat] + effects[stat]);
+        state[stat] = clamp(
+          state[stat] + effects[stat]
+        );
       }
     }
   }
 
+  // Allow decisions to unlock specific technologies.
   if (effects.unlockTechnology) {
     const tech = TECHNOLOGIES.find(
       item => item.id === effects.unlockTechnology
@@ -342,6 +395,7 @@ export function applyEffects(state, effects = {}) {
     }
   }
 
+  // Update AI development status when a decision changes it.
   if (effects.aiStatus) {
     state.aiStatus = effects.aiStatus;
   }
