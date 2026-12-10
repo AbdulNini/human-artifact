@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Humanity — A Civilization Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand-mark">H</span><span>HUMANITY <small>A CIVILIZATION SIMULATOR</small></span></a>
+    <div class="top-actions"><span id="save-status">Autosave on</span><button class="quiet-button" id="restart">New civilization</button></div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div><div class="eyebrow">A LONG EXPERIMENT IN HUMAN HISTORY</div><h1>Build a civilization.<br><em>Shape what comes next.</em></h1></div>
+      <p>Begin with a small community and guide its development across generations. Progress is never guaranteed. Resources, institutions, discoveries, and the decisions you make will determine what survives.</p>
+    </section>
+
+    <section class="timeline-panel panel">
+      <div><span class="eyebrow">CURRENT YEAR</span><div class="year" id="year">10,000 BCE</div><div class="era" id="era">Early human settlement</div></div>
+      <div class="timeline-track"><div class="timeline-line"><span id="timeline-progress"></span></div><div class="timeline-labels"><span>10,000 BCE</span><span>Ancient</span><span>Industrial</span><span>Modern</span><span>Unknown future</span></div></div>
+      <div class="time-controls"><button data-years="1">+1 year</button><button data-years="10" class="selected">+10 years</button><button data-years="50">+50 years</button><button data-years="100">+100 years</button><button data-years="500">+500 years</button><button data-years="1000">+1,000 years</button></div>
+    </section>
+
+    <section class="metrics" id="metrics">
+      <article class="metric"><span>POPULATION</span><strong id="population">32</strong><small id="pop-trend">A small community</small></article>
+      <article class="metric"><span>FOOD STORES</span><strong id="food">120</strong><small id="food-flow">Production and consumption</small></article>
+      <article class="metric"><span>MATERIALS</span><strong id="materials">90</strong><small id="materials-flow">Material production</small></article>
+      <article class="metric"><span>KNOWLEDGE</span><strong id="knowledge">4</strong><small>Accumulated learning</small></article>
+      <article class="metric"><span>SOCIETY</span><strong id="stability">68</strong><small>Social stability</small></article>
+      <article class="metric"><span>ENVIRONMENT</span><strong id="environment">94</strong><small>Ecosystem health</small></article>
+    </section>
+
+    <section class="panel" style="margin-bottom:18px"><div class="panel-heading"><div><div class="eyebrow">FUTURE TRAJECTORY</div><h2>Human and machine agency</h2></div></div><p id="machine-status">Machine agency 0% · Human control 100%</p></section>
+    <section class="main-grid">
+      <div class="world-column">
+        <article class="panel world-panel">
+          <div class="panel-heading"><div><div class="eyebrow">YOUR SETTLEMENT</div><h2 id="settlement-name">The River Settlement</h2></div><span class="live-indicator">WORLD VIEW</span></div>
+          <div class="world-wrap"><canvas id="world" aria-label="Illustrated view of your developing civilization"></canvas><div class="world-caption"><span id="world-caption">A few shelters beside a river. The surrounding land remains mostly wild.</span><span id="building-count">3 structures</span></div></div>
+          <div class="world-legend"><span><i class="legend-dot homes"></i> Homes</span><span><i class="legend-dot food-land"></i> Food production</span><span><i class="legend-dot industry"></i> Industry</span><span><i class="legend-dot civic"></i> Civic buildings</span></div>
+        </article>
+        <article class="panel">
+          <div class="panel-heading"><div><div class="eyebrow">LONG-TERM DEVELOPMENT</div><h2>Active projects</h2></div><span id="project-count" class="count">0 active</span></div>
+          <div id="projects" class="projects"><p class="empty">No major projects underway. Your community is relying on existing knowledge and skills.</p></div>
+        </article>
+      </div>
+      <aside class="side-column">
+        <article class="panel decision-panel">
+          <div class="panel-heading"><div><div class="eyebrow">A MOMENT IN HISTORY</div><h2 id="decision-title">A place to settle</h2></div><span class="decision-tag" id="decision-tag">FOUNDATION</span></div>
+          <p id="decision-description" class="decision-copy">Your group has found a sheltered place near fresh water. Should the community remain mobile or begin building a permanent settlement?</p>
+          <div id="choices" class="choices"></div>
+          <div id="decision-feedback" class="feedback" hidden></div>
+        </article>
+        <article class="panel">
+          <div class="panel-heading"><div><div class="eyebrow">DISCOVERY & INNOVATION</div><h2>Knowledge frontier</h2></div></div>
+          <div class="research-summary"><div><span>Research capacity</span><strong id="research-rate">Low</strong></div><div class="progress"><span id="research-progress"></span></div><p id="research-note">Knowledge grows through experience, exchange, and dedicated institutions.</p></div>
+          <div id="technologies" class="tech-list"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-heading"><div><div class="eyebrow">CIVILIZATION RECORD</div><h2>Recent history</h2></div></div>
+          <div id="history" class="history"></div>
+        </article>
+      </aside>
+    </section>
+    <footer>Humanity is a speculative historical simulation. Future outcomes are possibilities shaped by your choices, not predictions.</footer>
+  </main>
+  <div id="ending" class="ending" hidden><div class="ending-card"><div class="eyebrow">THE CIVILIZATION RECORD</div><h2 id="ending-title">A chapter closes</h2><p id="ending-text"></p><button id="continue-after-ending">Review the history</button><button id="new-after-ending" class="quiet-button">Begin again</button></div></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
