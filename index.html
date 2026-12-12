@@ -1,6 +1,9 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Human Artifact</title>
 
     <style>
@@ -46,6 +49,7 @@
         background-color: #111827;
         display: flex;
         justify-content: center;
+        flex-wrap: wrap;
         gap: 40px;
         padding: 18px;
         position: sticky;
@@ -92,10 +96,9 @@
         letter-spacing: 2px;
       }
 
-      .name {
-        font-size: 22px;
-        font-weight: bold;
-        color: #2563eb;
+      /* About Me Section */
+      #about {
+        min-height: 250px;
       }
 
       /* Artifact Section */
@@ -111,17 +114,12 @@
         margin: 15px auto;
       }
 
-      .status {
-        color: #7c3aed;
-        font-weight: bold;
-      }
-
-            /* Game Section */
+      /* Game Section */
       .game-description {
         max-width: 750px;
         margin: 0 auto 35px;
       }
-      
+
       .game-instructions {
         max-width: 750px;
         margin: 30px auto 45px;
@@ -131,22 +129,22 @@
         text-align: left;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
       }
-      
+
       .game-instructions h3 {
         color: #111827;
         margin-top: 0;
       }
-      
+
       .game-instructions p {
         font-size: 16px;
       }
-      
+
       .game-container {
         width: 100%;
         max-width: 1200px;
         margin: 40px auto 0;
       }
-      
+
       .game-container iframe {
         width: 100%;
         height: 850px;
@@ -155,6 +153,7 @@
         background-color: white;
         box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
       }
+
       /* Footer */
       footer {
         background-color: #111827;
@@ -162,6 +161,41 @@
         text-align: center;
         padding: 25px;
         font-size: 14px;
+      }
+
+      /* Smaller Screens */
+      @media (max-width: 600px) {
+        .hero h1 {
+          font-size: 42px;
+        }
+
+        .hero p {
+          font-size: 17px;
+        }
+
+        nav {
+          gap: 18px;
+        }
+
+        nav a {
+          font-size: 14px;
+        }
+
+        section h2 {
+          font-size: 30px;
+        }
+
+        section {
+          padding: 70px 20px;
+        }
+
+        .game-instructions {
+          padding: 20px;
+        }
+
+        .game-container iframe {
+          height: 750px;
+        }
       }
     </style>
   </head>
@@ -180,31 +214,17 @@
 
     <!-- Navigation -->
     <nav>
-      <a href="#course">Honors Seminar</a>
       <a href="#about">About Me</a>
       <a href="#artifact">Human Artifact</a>
       <a href="infographic.html">Interactive Infographic</a>
     </nav>
 
-    <!-- Course Section -->
-    <section id="course">
-      <span class="section-label">The Course</span>
-
-      <h2>Honors Seminar</h2>
-
-      <p>
-        This course explores the relationship between humans and technology,
-        including topics such as artificial intelligence, human identity,
-        decision-making, and how technology shapes our lives.
-      </p>
-    </section>
-
     <!-- About Me Section -->
     <section id="about">
       <span class="section-label">About</span>
-    
+
       <h2>About Me</h2>
-    
+
       <p>
         My name is Abdul Nini, and I am currently studying Computer Science
         at Florida International University. I am interested in technology,
@@ -213,74 +233,106 @@
     </section>
 
     <!-- Human Artifact Section -->
-    
-<section id="artifact">
-  <span class="section-label">My Project</span>
+    <section id="artifact">
+      <span class="section-label">My Project</span>
 
-  <h2>The Choices That Shape Humanity</h2>
+      <h2>The Choices That Shape Humanity</h2>
 
-  <p class="game-description">
-    What would happen if you could influence the development of
-  human civilization? In this simulation, you begin with a small
-  community during the Stone Age and watch humanity develop over
-  thousands of years. Your decisions can influence technology,
-  society, the environment, and the relationships between
-  civilizations. As humanity advances, new technologies may emerge,
-  including artificial intelligence. However, whether AI is ever
-  created depends on the choices you make and the path civilization
-  takes. Technological progress does not always mean human progress.
-  AI and other innovations could transform society in unexpected
-  ways, creating new opportunities as well as challenges. The world
-  continues to evolve independently of you, and every decision can
-  shape a different future for humanity.
-  </p>
+      <p class="game-description">
+        What would happen if you could influence the development of
+        human civilization? In this simulation, you begin with a small
+        community during the Stone Age and watch humanity develop over
+        thousands of years. Your decisions can influence technology,
+        society, the environment, and the relationships between
+        civilizations. As humanity advances, new technologies may emerge,
+        including artificial intelligence. However, whether AI is ever
+        created depends on the choices you make and the path civilization
+        takes. Technological progress does not always mean human progress.
+        AI and other innovations could transform society in unexpected
+        ways, creating new opportunities as well as challenges. The world
+        continues to evolve independently of you, and every decision can
+        shape a different future for humanity.
+      </p>
 
-  <div class="game-instructions">
-  <h3>How to Play</h3>
+      <!-- How to Play -->
+      <div class="game-instructions">
+        <h3>How to Play</h3>
 
-  <p>
-    Begin in 10,000 BCE with a small human settlement. Guide its development by advancing time, making important decisions, and investing in new technologies. Your civilization will continue to evolve, but its future depends on the choices you make.
-  </p>
+        <p>
+          Begin in 10,000 BCE with a small human settlement. Guide its
+          development by advancing time, making important decisions,
+          and investing in new technologies. Your civilization will
+          continue to evolve, but its future depends on the choices you make.
+        </p>
 
-  <p>
-    <strong>1. Advance Time:</strong> Use the year buttons to move history forward by 1, 10, 50, 100, 500, or 1,000 years. The simulation automatically pauses when an important historical event or new decision requires your attention.
-  </p>
+        <p>
+          <strong>1. Advance Time:</strong> Use the year buttons to move
+          history forward by 1, 10, 50, 100, 500, or 1,000 years. The
+          simulation automatically pauses when an important historical
+          event or new decision requires your attention.
+        </p>
 
-  <p>
-    <strong>2. Make Decisions:</strong> Read each historical event and choose one of the available responses. Your choices can affect resources, population, social stability, the environment, and the direction of your civilization. You must make a decision before time can advance again.
-  </p>
+        <p>
+          <strong>2. Make Decisions:</strong> Read each historical event
+          and choose one of the available responses. Your choices can
+          affect resources, population, social stability, the environment,
+          and the direction of your civilization. You must make a decision
+          before time can advance again.
+        </p>
 
-  <p>
-    <strong>3. Manage Your Civilization:</strong> Keep track of your population, food stores, materials, knowledge, social stability, and ecosystem health. These systems influence one another. For example, population growth increases food demand, while environmental damage can reduce the resources available to your civilization.
-  </p>
+        <p>
+          <strong>3. Manage Your Civilization:</strong> Keep track of your
+          population, food stores, materials, knowledge, social stability,
+          and ecosystem health. These systems influence one another.
+          For example, population growth increases food demand, while
+          environmental damage can reduce the resources available to
+          your civilization.
+        </p>
 
-  <p>
-    <strong>4. Develop New Technologies:</strong> Review the available technologies and their requirements. When you have enough knowledge, select a research project to begin. Research takes time to complete, and some technologies require earlier discoveries before they become available.
-  </p>
+        <p>
+          <strong>4. Develop New Technologies:</strong> Review the
+          available technologies and their requirements. When you have
+          enough knowledge, select a research project to begin. Research
+          takes time to complete, and some technologies require earlier
+          discoveries before they become available.
+        </p>
 
-  <p>
-    <strong>5. Watch Your Civilization Evolve:</strong> Follow the changing settlement illustration, active research projects, and historical record as time progresses. Your civilization can develop along different paths, from early settlements to industrial society and potentially advanced artificial intelligence.
-  </p>
+        <p>
+          <strong>5. Watch Your Civilization Evolve:</strong> Follow the
+          changing settlement illustration, active research projects,
+          and historical record as time progresses. Your civilization
+          can develop along different paths, from early settlements to
+          industrial society and potentially advanced artificial
+          intelligence.
+        </p>
 
-  <p>
-    <strong>6. Explore Different Futures:</strong> Your decisions influence how technology develops and who controls it. Later in the simulation, choices involving artificial intelligence and machine independence can lead to different outcomes, including a machine-led civilization.
-  </p>
+        <p>
+          <strong>6. Explore Different Futures:</strong> Your decisions
+          influence how technology develops and who controls it. Later
+          in the simulation, choices involving artificial intelligence
+          and machine independence can lead to different outcomes,
+          including a machine-led civilization.
+        </p>
 
-  <p>
-    Your progress is automatically saved in your browser. Select <strong>New Civilization</strong> if you want to start again and explore a different path through history.
-  </p>
-</div>
-  
-  <div class="game-container">
-    <iframe src="game/index.html"
-      title="The Choices That Shape Humanity Game">
-    </iframe>
-  </div>
-</section>
+        <p>
+          Your progress is automatically saved in your browser.
+          Select <strong>New Civilization</strong> if you want to start
+          again and explore a different path through history.
+        </p>
+      </div>
 
+      <!-- Embedded Game -->
+      <div class="game-container">
+        <iframe
+          src="game/index.html"
+          title="The Choices That Shape Humanity Game">
+        </iframe>
+      </div>
+    </section>
 
+    <!-- Footer -->
     <footer>
-      Human Artifact &bull; Honors Seminar
+      Human Artifact &bull; The Choices That Shape Humanity
     </footer>
 
   </body>
